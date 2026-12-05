@@ -1,0 +1,279 @@
+\documentclass[a4paper, 12pt]{article}
+
+% --- PACKAGES ---
+\usepackage[margin=1in]{geometry} % Standard 1-inch margins
+\usepackage{graphicx}             % Essential for adding images
+\usepackage{amsmath, amssymb}     % Essential for math symbols
+\usepackage{float}                % Helps force figures to stay where you put them
+\usepackage{siunitx}              % Best way to write units (optional but recommended)
+\usepackage[utf8]{inputenc}       % Standard encoding
+\usepackage{pdfpages}
+\usepackage[backend=biber, style=phys, sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% --- CODE FORMATTING PACKAGES ---
+\usepackage{listings}
+\usepackage{xcolor}
+
+% --- PYTHON STYLE DEFINITION ---
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small, % Use a typewriter font
+    keywordstyle=\color{blue}\bfseries, % Keywords in bold blue
+    stringstyle=\color{red}, % Strings in red
+    commentstyle=\color{green!50!black}, % Comments in dark green
+    numbers=left, % Line numbers on the left
+    numberstyle=\tiny\color{gray}, % Line numbers are small and gray
+    stepnumber=1, % Number every line
+    frame=single, % Put a black frame around the code
+    breaklines=true, % Wrap long lines automatically
+    tabsize=4 % Set tab width to 4 spaces
+}
+
+% --- TITLE INFO ---
+\title{MPS217 Project 1 - Quantifying Diffusion from a
+Molecular Dynamics Simulation}
+
+\author{Ruben O Razzetti \\ School of Mathematical and Physical Sciences, University of Sheffield}
+\date{December 2025}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+\noindent Molecular dynamics simulations allow investigations into the macroscopic properties of liquids by considering the microscopic dynamics of many molecules. An atomistic simulation of the diffusion of methanol in water was performed using the AMBER 24 software package\cite{amber2024} and the TIP3P version of water\cite{jorgensen1983}. This allows diffusion to be quantified by calculating the diffusion constant using Einstein's Relation\cite{BrownianEinstein}. The simulation was performed at a constant pressure of $1\,$bar and a constant temperature of $298\,$K. This gave a diffusion constant of $(4.267\times10^{-5}\pm0.003\times10^{-5})\,$cm$^2\,$s$^{-1}$, which is comparable to the accepted literature value of $1.563\times10^{-5}\,$cm$^2\,$s$^{-1}$\cite{Constant}.  
+\end{abstract}
+
+\section{Introduction}
+
+Molecular dynamics (MD) simulations provide an opportunity to investigate the macroscopic properties of liquids using the microscopic dynamics of the individual molecules. This was first done by Rahman in 1976\cite{Rahman}. MD simulations use a computer to calculate the movements of many molecules inside a finite space (box) as time progresses. These simulations often have many limitations, as they use assumptions and conditions which allow the simulation to run without using massive computer memory or processing power. These limitations can cause the simulation data to vary from experimental data and theoretical models\cite{Yeh}.
+\newline
+
+\noindent Diffusion is one of the most studied topics in physics and, as such, has very accurate models based on centuries of theory and experimentation, such as Fick's Laws of Diffusion\cite{Fick}. If diffusion can be successfully quantified from an MD simulation, it will validate that they can be used to aid further research into the macroscopic properties of liquids, given specific limitations.
+\newline
+
+\noindent To quantify diffusion, this paper will look at the diffusion constant, as defined by Fick in 1855\cite{Fick}.
+\begin{equation}
+    J = -D\frac{\partial C}{\partial x}
+    \label{Fick's First Law}
+\end{equation}
+\begin{equation}
+    \frac{\partial C}{\partial t} = D\frac{\partial^2 C}{\partial x^2}
+    \label{Ficl's Second Law}
+\end{equation}
+Where $J$ is the flux of matter, $C$ is the concentration and, $D$ is the diffusion constant. 
+\newline
+
+\noindent The analysis will take data from a provided MD simulation, performed using the AMBER 24 software package\cite{amber2024}, of the diffusion of methanol in water and calculate a diffusion constant. This can then be compared to the literature value of $1.563\times10^{-5}\,$cm$^2\,$s$^{-1}$\cite{Constant}.
+
+\section{Analysis Methods}
+
+The data produced by the MD simulation have the complication of periodic boundary conditions (PBCs). These allow the simulation to behave as if it were contained inside a box without allowing collisions with the box walls to dominate the simulation. As a result, when a molecule collides with the walls of the box, it is transported to the other side of the box. The data does not produce the continuous smooth trajectories (as shown in Figure \ref{Unfiltered Trajectory}) of molecules needed to calculate the diffusion constant. Therefore, a filter was applied to clean the data. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figures/Unfiltered_Path.pdf}
+    \caption{The unfiltered $x$ trajectory of a singular methanol molecule, centred on the carbon atom. There are $2095$ frames, and each frame is at a step of $10\,$ps giving the total simulation length $20.95\,$ns. The effect of the PBCs is clear through the vertical lines; the molecule is transported from one side of the box to the other.}
+    \label{Unfiltered Trajectory}
+\end{figure}
+
+\noindent To get the smooth trajectories required, the difference between the positional data from each frame to the next was calculated.
+\begin{equation}
+    \Delta x =x_n-x_{n-1}
+    \label{xDifference}
+\end{equation}
+Where $|\Delta x|$ exceeded half the box length, $L/2$, in that dimension, a corrected difference was calculated. To keep pressure constant, the dimensions of the box change subtly in each frame. Therefore, each frame must be matched with its corresponding box dimensions. 
+\begin{equation}
+    \Delta x_{new} = \Delta x-L_x,\; \Delta x >L_x/2
+    \label{NewX+ve}
+\end{equation}
+\begin{equation}
+    \Delta x_{new} = \Delta x+L_x,\; \Delta x <-L_x/2
+    \label{NewX-ve}
+\end{equation}
+Filtered positional data was processed by substituting raw differences with corrected differences. This unwrapped the trajectory coordinates to produce smooth, continuous paths. From these unwrapped trajectories, the diffusion constant was calculated.
+\newline
+
+\noindent The diffusion constant was calculated by using a least squares regression of Einstein's Relation\cite{BrownianEinstein} and the filtered positional data.
+\begin{equation}
+    6Dt = \langle (r(t)-r(0))^2\rangle
+    \label{Einstein's Relation}
+\end{equation}
+Where $r(t) = (x(t),\; y(t),\; z(t))$.
+\newline
+
+\noindent Equation \ref{Einstein's Relation} relates the diffusion constant to the mean square difference (MSD) for all the particles in the simulation. The squared difference is the square of the difference of a particle's displacement at time $t$ from its original displacement at time $t=0$.The MSD is the average squared difference of all the particles at time $t$.
+\newline
+
+\noindent To conduct the least squares regression, Equation \ref{Einstein's Relation} must be in the form $y = mx+c$, where $m$ is the slope of the line and $c$ is the intercept of the line and the y-axis. Mapping $y\xrightarrow{}\langle (r(t)-r(0))^2\rangle$ and $x\xrightarrow{}t$ gives a line of which the slope, $m$, is $6D$ and the intercept, $c$, is $0$. The error in the slope and intercept can then be calculated by using the standard error propagation of the least squares regression.
+\newline
+
+\noindent Having applied a linear regression of the MSD and $t$ to the filtered positional data, the diffusion constant, $D$, was calculated along with its error.  
+
+\section{Results of Analysis}
+The MD simulation of the diffusion of methanol and water used the TIP3P version of water\cite{jorgensen1983} and was performed at a constant temperature and pressure of $278\,$K and $1\,$bar respectively. Hydrogen bonds were limited to their equilibrium length using the SHAKE algorithm\cite{ryckaert1977}. The simulated data contains 1224 methanol molecules and is centred on the carbon atom. 2095 frames were collected with a $10\,$ps gap between frames. 
+\newline
+
+\noindent Applying the filter to unwrap the data created the smooth trajectories needed for the linear fit. An example of some of these trajectories is displayed in Figure \ref{Filtered Trajectory}. Particle 1 in Figure \ref{Filtered Trajectory} matches the molecule used in Figure \ref{Unfiltered Trajectory}, so that a direct application of the filter is shown. Many of the filtered trajectories stray to displacements that are greater than the box dimension. This is a limitation of using periodic boundary conditions.  
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\linewidth]{Figures/Filtered_Path.pdf}
+    \caption{The filtered $x$ trajectories for $5$ methanol molecules, centred on the carbon atom. There are $2095$ frames, and each frame is at a step of $10\,$ps giving the total simulation length $20.95\,$ns. The transportation caused by the PBCs has been removed, and the trajectories are now smooth.}
+    \label{Filtered Trajectory}
+\end{figure}
+
+\noindent The mean square difference was then calculated from the filtered trajectories of all $1224$ particles for all $2095$ frames. This was then plotted against time in Figure \ref{MSD Unfitted}. The linear regression of this has then also been plotted in Figure \ref{MSD Fitted}. The regression line shows a good fit for $t>5000\,$ps, but at lower $t$, the simulated data drifts away from the linear model.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=0.9\linewidth]{Figures/MSD.pdf}
+  \caption{}
+  \label{MSD Unfitted}
+\end{subfigure}%
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=0.9\linewidth]{Figures/Fitted_MSD.pdf}
+  \caption{}
+  \label{MSD Fitted}
+\end{subfigure}
+\caption{Plots containing the MSD values at time = $t$. (\textbf{a}). Unfitted MSD data that produces a line that can be fitted using a least squares regression. (\textbf{b}). A least squares regression line has been fitted to the MSD data. The slope, $m$, of this line is $(2.6\pm0.4)\,$Å$^2\,$pm$^{-1}$ and the intercept, $c$, is $(-2630\pm30)\,$Å.}
+\label{MSD}
+\end{figure}
+
+\noindent {Using $m=6D$, from Equation \ref{Einstein's Relation}, and converting to the standard unit used in literature of cm$^2\,$s$^{-1}$, the diffusion constant, $D$, was found to be $(4.267\times10^{-5}\pm0.003\times10^{-5})\,$cm$^2\,$s$^{-1}.$} 
+
+\section{Discussion}
+
+The final result for the diffusion constant, $ (4.267\times10^{-5}\pm0.003\times10^{-5})\,$cm$^2\,$s$^{-1}$, is of the same order of magnitude as the literature value, $1.563\times10^{-5}\,$cm$^2\,$s$^{-1}$\cite{Constant}. This shows that a molecular dynamics simulation can be used to calculate a value for the diffusion constant that is comparable to the accepted literature value for the diffusion of methanol in water. The low error value indicates that an MD simulation can be used to analyse data to a high precision.
+\newline
+
+\noindent The discrepancy between the simulated value and the excepted literature value, based on experimental data, is likely caused by the limitations and conditions used in the simulation. These simplify the simulated diffusion compared to real diffusion. To get a more accurate result for $D$, a larger simulation could be run over more molecules and with better adjusted conditions to better simulate the real diffusion process.
+\newline
+
+\noindent Since this simulation shows that MD simulations can be comparable to real experimental results for diffusion, with further adjustments of the simulation conditions, an MD simulation could be used to research different macroscopic properties of liquids. This is vital, as conducting experiments to investigate the macroscopic properties of liquids is often costly.
+\newline
+
+\section{Conclusion}
+\noindent This analysis of a molecular dynamics simulation of diffusion was able to quantify the diffusion of methanol in water so that it is comparable to accepted literature values by finding the diffusion constant, $D = (4.267\times10^{-5}\pm0.003\times10^{-5})\,$cm$^2\,$s$^{-1}$. This shows that with further adjustments to the MD simulation conditions, MD simulations can be used to further the research into the macroscopic properties of liquids, as they match well-established theoretical and experimental results. 
+
+
+\printbibliography[heading=bibintoc, title={References}]
+
+\newpage
+\appendix 
+
+\section{Python Code for Data Extraction}
+\subsection{Extracting the Positional Data}
+\begin{lstlisting}[language = Python]
+!pip install MDAnalysis
+import os
+import MDAnalysis as mda
+import numpy as np
+import pandas as pd
+from google.colab import drive
+from google.colab import files
+drive.mount('/content/drive')
+
+#File Names
+TOPOLOGY_FILE = '/content/drive/MyDrive/Year2/MPS217/Mathematica Project/MD trajectories/meth_wat_C.parm7'
+TRAJECTORY_FILE = '/content/drive/MyDrive/Year2/MPS217/Mathematica Project/MD trajectories/no_image/no_image_meth_wat_C_2095_10ps.crdbox'
+OUTPUT_CSV_FILE = 'system_coordinates_C_no_image.csv'
+
+#Load MD Analysis
+try:
+    print(f"Loading topology: {TOPOLOGY_FILE}")
+    print(f"Loading trajectory: {TRAJECTORY_FILE}")
+
+    universe = mda.Universe(TOPOLOGY_FILE, TRAJECTORY_FILE)
+
+except Exception as e:
+    print(f"\nError loading files. Ensure they were uploaded to the current directory.")
+    print(f"Details: {e}")
+    raise e
+
+#Define Data Structure
+all_data = []
+
+#Get static atom information once (Atom ID, Name, and Residue Name)
+atom_names = universe.atoms.names
+residue_names = universe.atoms.resnames
+atom_ids = universe.atoms.ids
+
+num_atoms = universe.select_atoms('all').n_atoms
+num_frames = len(universe.trajectory)
+
+print(f"System loaded with {num_atoms} atoms and {num_frames} frames.")
+
+#Iterate Through Every Frame and Extract Data
+print("Starting frame-by-frame coordinate extraction...")
+for ts in universe.trajectory:
+    frame_number = ts.frame
+    coordinates = ts.positions
+
+    for i in range(num_atoms):
+        row = [
+            frame_number,
+            atom_ids[i],
+            atom_names[i],
+            residue_names[i],
+            coordinates[i, 0],  #x coordinate
+            coordinates[i, 1],  #y coordinate
+            coordinates[i, 2]   #z coordinate
+        ]
+        all_data.append(row)
+
+#Write to CSV file
+
+#Define column headers
+column_names = ['Frame', 'Atom_ID', 'Atom_Name', 'Residue_Name', 'X_coord', 'Y_coord', 'Z_coord']
+
+#Create a Pandas DataFrame
+df = pd.DataFrame(all_data, columns=column_names)
+
+#Save the DataFrame to a CSV file
+df.to_csv(OUTPUT_CSV_FILE, index=False)
+
+print(f"\nSuccessfully created CSV file: {OUTPUT_CSV_FILE}")
+print(f"Total rows written: {len(df)}")
+
+files.download(OUTPUT_CSV_FILE)
+\end{lstlisting}
+
+\subsection{Extracting the Box Dimensions}
+\begin{lstlisting}[language = Python]
+import csv
+
+#Load the Data
+u = mda.Universe("/content/drive/MyDrive/Year2/MPS217/Mathematica Project/MD trajectories/meth_wat_C.parm7", "/content/drive/MyDrive/Year2/MPS217/Mathematica Project/MD trajectories/no_image/no_image_meth_wat_C_2095_10ps.crdbox")
+
+#Define output filename
+output_filename = "box_dimensions_C.csv"
+
+print(f"Processing {u.trajectory.n_frames} frames...")
+
+#Open and Write the new CSV
+with open(output_filename, mode='w', newline='') as f:
+    writer = csv.writer(f)
+
+    #Write Header
+    writer.writerow(["Frame", "Lx", "Ly", "Lz", "Alpha", "Beta", "Gamma"])
+
+    #Loop through every frame in the trajectory
+    for ts in u.trajectory:
+        #ts.frame is the frame number 
+        #ts.dimensions returns [Lx, Ly, Lz, alpha, beta, gamma]
+        dims = ts.dimensions
+        writer.writerow([ts.frame] + list(dims))
+
+print(f"Done! Saved box dimensions to {output_filename}")
+
+files.download(output_filename) 
+\end{lstlisting}
+
+\includepdf[pages={1}, scale=0.9, pagecommand={\section{Mathematica Code for Data Analysis}}]{Mathematica_Final.pdf}
+\includepdf[pages={2-}, scale=0.9, pagecommand={}]{Mathematica_Final.pdf}
+\end{document}
