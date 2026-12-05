@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Software installers
+*.dmg
+
+# Large MD simulation data (exceeds GitHub's 100 MB limit)
+*.crdbox
+MD trajectories 2/
+system_coordinates_C.csv
+system_coordinates_C_no_image.csv

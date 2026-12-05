@@ -1,0 +1,328 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     10326,        320]
+NotebookOptionsPosition[      8807,        287]
+NotebookOutlinePosition[      9212,        303]
+CellTagsIndexPosition[      9169,        300]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[TextData[{
+ "This is the solution to the diffusion equation ",
+ Cell[BoxData[
+  FormBox[
+   FractionBox[
+    RowBox[{"\[PartialD]", "f"}], 
+    RowBox[{"\[PartialD]", "t"}]], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "06e68c7d-d28d-4ffd-995f-a9ee17026d14"],
+ "=K",
+ Cell[BoxData[
+  FormBox[
+   FractionBox[
+    RowBox[{
+     SuperscriptBox["\[PartialD]", "2"], "f"}], 
+    RowBox[{"\[PartialD]", 
+     SuperscriptBox["x", "2"]}]], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "5718eef1-f9b4-48ec-a029-0b46fc8aad83"],
+ ", where K is the diffusion constant - units ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["m", "2"], 
+    SuperscriptBox["s", 
+     RowBox[{"-", "1"}]]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "875fbf60-f5f6-40ee-9a3f-7d359b00bb22"],
+ ". Notice that we don\[CloseCurlyQuote]t use D as that is a protected symbol \
+in mathematica (stands for differentiation). "
+}], "Text",
+ CellChangeTimes->{{3.9725508532867804`*^9, 3.972550864181181*^9}, {
+  3.9725508965893955`*^9, 
+  3.9725510107186017`*^9}},ExpressionUUID->"baa33e21-25d2-4964-aeed-\
+4ab28604900a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Exp", "[", 
+   RowBox[{"-", 
+    FractionBox[
+     SuperscriptBox["x", "2"], 
+     RowBox[{"2", " ", "2", " ", "K", " ", "t"}]]}], "]"}], "\[Times]", 
+  FractionBox["1", 
+   SqrtBox[
+    RowBox[{"2", " ", "\[Pi]", " ", "2", " ", "K", " ", "t"}]]]}]], "Input",
+ CellChangeTimes->{{3.9725505410888424`*^9, 3.9725505523358297`*^9}},
+ CellLabel->"In[99]:=",ExpressionUUID->"43c9de97-758d-4837-909f-47f1a034a09a"],
+
+Cell[BoxData[
+ FractionBox[
+  SuperscriptBox["\[ExponentialE]", 
+   RowBox[{"-", 
+    FractionBox[
+     SuperscriptBox["x", "2"], 
+     RowBox[{"4", " ", "K", " ", "t"}]]}]], 
+  RowBox[{"2", " ", 
+   SqrtBox["\[Pi]"], " ", 
+   SqrtBox[
+    RowBox[{"K", " ", "t"}]]}]]], "Output",
+ CellChangeTimes->{3.9725505542466908`*^9},
+ CellLabel->"Out[99]=",ExpressionUUID->"3921214f-eb45-48e9-812b-57e768b5b324"]
+}, Open  ]],
+
+Cell["Show this is the case:", "Text",
+ CellChangeTimes->{{3.9725510553291807`*^9, 
+  3.9725510601802845`*^9}},ExpressionUUID->"2570bf6c-5d58-435f-b1f0-\
+700d31d1d00b"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{"D", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", 
+       FractionBox[
+        SuperscriptBox["x", "2"], 
+        RowBox[{"2", " ", "2", " ", "K", " ", "t"}]]}], "]"}], "\[Times]", 
+     FractionBox["1", 
+      SqrtBox[
+       RowBox[{"2", " ", "\[Pi]", " ", "2", " ", "K", " ", "t"}]]]}], ",", 
+    "t"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9725506095921907`*^9, 3.9725506183291345`*^9}, {
+  3.972550704403637*^9, 3.972550714911083*^9}},
+ CellLabel->
+  "In[103]:=",ExpressionUUID->"b9d37369-140b-4eb1-9f67-b6d874151d99"],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{
+   SuperscriptBox["\[ExponentialE]", 
+    RowBox[{"-", 
+     FractionBox[
+      SuperscriptBox["x", "2"], 
+      RowBox[{"4", " ", "K", " ", "t"}]]}]], " ", "K", " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "2"}], " ", "K", " ", "t"}], "+", 
+     SuperscriptBox["x", "2"]}], ")"}]}], 
+  RowBox[{"8", " ", 
+   SqrtBox["\[Pi]"], " ", 
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{"K", " ", "t"}], ")"}], 
+    RowBox[{"5", "/", "2"}]]}]]], "Output",
+ CellChangeTimes->{3.972550621034979*^9, 3.9725507159530287`*^9},
+ CellLabel->
+  "Out[103]=",ExpressionUUID->"818efb9e-d240-46b1-b301-e71120b167ec"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{"D", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", 
+       FractionBox[
+        SuperscriptBox["x", "2"], 
+        RowBox[{"2", " ", "2", " ", "K", " ", "t"}]]}], "]"}], "\[Times]", 
+     FractionBox["1", 
+      SqrtBox[
+       RowBox[{"2", " ", "\[Pi]", " ", "2", " ", "K", " ", "t"}]]]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", "2"}], "}"}]}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.9725506575215263`*^9, 3.972550696132368*^9}},
+ CellLabel->
+  "In[102]:=",ExpressionUUID->"c8bd8ff5-9105-4cbb-a5af-bc5df3ae09b9"],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{
+   SuperscriptBox["\[ExponentialE]", 
+    RowBox[{"-", 
+     FractionBox[
+      SuperscriptBox["x", "2"], 
+      RowBox[{"4", " ", "K", " ", "t"}]]}]], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "2"}], " ", "K", " ", "t"}], "+", 
+     SuperscriptBox["x", "2"]}], ")"}]}], 
+  RowBox[{"8", " ", 
+   SqrtBox["\[Pi]"], " ", 
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{"K", " ", "t"}], ")"}], 
+    RowBox[{"5", "/", "2"}]]}]]], "Output",
+ CellChangeTimes->{3.9725506615915995`*^9, 3.9725506971040916`*^9},
+ CellLabel->
+  "Out[102]=",ExpressionUUID->"ebfcb142-0647-4fc7-896e-66c3d1ee3d27"]
+}, Open  ]],
+
+Cell[TextData[{
+ "You can see that they differ by a factor of K, which is perfect. \n\nThis \
+is also the equation for a Gaussian (e.g. normal) distribution e.g. ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"f", 
+     RowBox[{"(", 
+      RowBox[{"x", ",", "t"}], ")"}]}], "=", 
+    RowBox[{
+     FractionBox["1", 
+      SqrtBox[
+       RowBox[{"2", " ", 
+        RowBox[{
+         SuperscriptBox["\[Sigma]", "2"], "(", "t", ")"}]}]]], "\[Times]", 
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", 
+       FractionBox["x", 
+        RowBox[{"2", " ", 
+         RowBox[{
+          SuperscriptBox["\[Sigma]", "2"], "(", "t", ")"}]}]]}], "]"}]}]}], 
+   TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "ba7ae0a7-2cfb-402d-8bd2-98331ea7480d"],
+ ", where \[Sigma] is the standard deviation. This implies that ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"2", 
+     RowBox[{
+      SuperscriptBox["\[Sigma]", "2"], "(", "t", ")"}]}], "="}], 
+   TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "87fdb163-c8c3-4f45-8e8e-6a2f0519c271"],
+ " 2\[Times]2\[Times]K t so ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"\[Sigma]", "(", "t", ")"}], "=", 
+    SqrtBox[
+     RowBox[{"2", " ", "K", " ", "t"}]]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "875ead31-ff88-458f-9303-d21e018dd0e8"],
+ "\n\nNow we can have a look at the average squared distance:"
+}], "Text",
+ CellChangeTimes->{{3.9725510655535936`*^9, 3.972551115620835*^9}, {
+  3.972551159206277*^9, 3.9725513074178305`*^9}, {3.972551350582584*^9, 
+  3.9725514304763527`*^9}, {3.972553011648301*^9, 
+  3.97255302543299*^9}},ExpressionUUID->"c51d2206-62c7-4c14-954d-\
+e7621838e47f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{"Integrate", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Exp", "[", 
+      RowBox[{"-", 
+       FractionBox[
+        SuperscriptBox["x", "2"], 
+        RowBox[{"2", " ", "2", " ", "K", " ", "t"}]]}], "]"}], "\[Times]", 
+     FractionBox[
+      SuperscriptBox["x", "2"], 
+      SqrtBox[
+       RowBox[{"2", " ", "\[Pi]", " ", "2", " ", "K", " ", "t"}]]]}], ",", 
+    RowBox[{"{", 
+     RowBox[{"x", ",", 
+      RowBox[{"-", "\[Infinity]"}], ",", "\[Infinity]"}], "}"}]}], "]"}], 
+  "]"}]], "Input",
+ CellChangeTimes->{{3.9725505410888424`*^9, 3.9725505523358297`*^9}, {
+  3.9725530281205482`*^9, 3.9725530831060514`*^9}},
+ CellLabel->
+  "In[134]:=",ExpressionUUID->"182d0d9e-7d15-463d-98b5-8bcdb246498b"],
+
+Cell[BoxData[
+ TemplateBox[{
+   RowBox[{"2", " ", 
+     SqrtBox[
+      FractionBox["1", 
+       RowBox[{"K", " ", "t"}]]], " ", 
+     SuperscriptBox[
+      RowBox[{"(", 
+        RowBox[{"K", " ", "t"}], ")"}], 
+      RowBox[{"3", "/", "2"}]]}], 
+   RowBox[{
+     RowBox[{"Re", "[", 
+       FractionBox["1", 
+        RowBox[{"K", " ", "t"}]], "]"}], ">", "0"}]},
+  "ConditionalExpression"]], "Output",
+ CellChangeTimes->{3.9725505542466908`*^9, 3.9725530569652567`*^9, 
+  3.9725530875434775`*^9},
+ CellLabel->
+  "Out[134]=",ExpressionUUID->"fdd9cf89-94a4-4d9e-93dd-e5c984deba11"]
+}, Open  ]],
+
+Cell["\<\
+I don\[CloseCurlyQuote]t know why the simplify function \
+isn\[CloseCurlyQuote]t working perfectly here - but that is 2 K t. As we \
+would expect!!\
+\>", "Text",
+ CellChangeTimes->{{3.9725531378247805`*^9, 
+  3.9725531774991927`*^9}},ExpressionUUID->"6e609731-b269-4098-8964-\
+e29303eb8ea3"]
+},
+WindowSize->{957., 465.5},
+WindowMargins->{{Automatic, -3.5}, {Automatic, 0}},
+FrontEndVersion->"13.0 for Microsoft Windows (64-bit) (December 2, 2021)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"7b68033f-d370-4d04-8e49-508836a35b2a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 1170, 34, 66, "Text",ExpressionUUID->"baa33e21-25d2-4964-aeed-4ab28604900a"],
+Cell[CellGroupData[{
+Cell[1753, 58, 443, 11, 54, "Input",ExpressionUUID->"43c9de97-758d-4837-909f-47f1a034a09a"],
+Cell[2199, 71, 402, 12, 65, "Output",ExpressionUUID->"3921214f-eb45-48e9-812b-57e768b5b324"]
+}, Open  ]],
+Cell[2616, 86, 168, 3, 35, "Text",ExpressionUUID->"2570bf6c-5d58-435f-b1f0-700d31d1d00b"],
+Cell[CellGroupData[{
+Cell[2809, 93, 618, 17, 54, "Input",ExpressionUUID->"b9d37369-140b-4eb1-9f67-b6d874151d99"],
+Cell[3430, 112, 663, 21, 67, "Output",ExpressionUUID->"818efb9e-d240-46b1-b301-e71120b167ec"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4130, 138, 613, 17, 54, "Input",ExpressionUUID->"c8bd8ff5-9105-4cbb-a5af-bc5df3ae09b9"],
+Cell[4746, 157, 655, 21, 67, "Output",ExpressionUUID->"ebfcb142-0647-4fc7-896e-66c3d1ee3d27"]
+}, Open  ]],
+Cell[5416, 181, 1706, 49, 163, "Text",ExpressionUUID->"c51d2206-62c7-4c14-954d-e7621838e47f"],
+Cell[CellGroupData[{
+Cell[7147, 234, 759, 21, 54, "Input",ExpressionUUID->"182d0d9e-7d15-463d-98b5-8bcdb246498b"],
+Cell[7909, 257, 578, 18, 65, "Output",ExpressionUUID->"fdd9cf89-94a4-4d9e-93dd-e5c984deba11"]
+}, Open  ]],
+Cell[8502, 278, 301, 7, 35, "Text",ExpressionUUID->"6e609731-b269-4098-8964-e29303eb8ea3"]
+}
+]
+*)
+
